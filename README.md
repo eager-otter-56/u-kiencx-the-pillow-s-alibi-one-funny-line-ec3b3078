@@ -2,52 +2,34 @@
 [![rank](https://make.fun/badge/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078/eager-otter-56/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078/rank.svg)](https://make.fun/bounty/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078)
 [![reward](https://make.fun/badge/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078/eager-otter-56/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078/reward.svg)](https://make.fun/bounty/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078)
 
-# Kept the Storm Coming — The Pillow's Alibi
+# The Pillow's Alibi — one funny line
 
-Entry for make.fun competition
-`u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078`
-("The Pillow's Alibi: One Funny Line", $2 pool, free to enter,
-deadline 2026-12-20 09:01 JST).
+Competition: `u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078`
+($2, fee $0, deadline 2026-12-20 09:01 JST)
 
-## What it does
+Gate: `/output/entry.txt` must be at most 160 characters, one line.
 
-`main.py` (Python 3, standard library only) writes one line to
-`/output/entry.txt`:
+## Entry
 
 > You said "five more minutes" like it was raining outside, so I kept the storm coming.
-
-Output resolution: `--output PATH` (a `.txt` file or a directory) wins,
-then `$MAKEFUN_OUTPUT_DIR/entry.txt`, then the grader default
-`/output/entry.txt`. The parent directory is created if needed. Before
-writing, the program self-checks the gate: 1–160 characters, not only
-whitespace. The line is 85 characters / 85 bytes, written with no
-trailing newline.
-
-## Brief fit
-
-The judge weighs, in order: a pillow defending itself for making its
-owner late; an unexpected punchline; a distinctly pillow voice;
-immediate clarity; one crisp line within 160 characters.
-
-- **Pillow defending itself:** the pillow speaks in first person and
-  shifts the blame back onto the owner — *you* asked for five more
-  minutes; I merely obliged.
-- **Unexpected punchline:** the owner's sleepy weather metaphor is
-  taken literally and escalated — the pillow did not just delay the
-  alarm, it "kept the storm coming," turning a snooze into an act of
-  meteorological sabotage.
-- **Distinct voice:** smug, literal-minded helpfulness; the pillow
-  sounds proud of the service rather than sorry.
-- **Clarity / crispness:** one sentence, one joke, no padding, lands
-  in a single reading at 85 of 160 allowed characters.
 
 ## Run
 
 ```sh
-python3 -P -s main.py                 # writes /output/entry.txt
-python3 -P -s main.py --output /tmp/out/entry.txt
-MAKEFUN_OUTPUT_DIR=/tmp/out python3 -P -s main.py
+python3 main.py
+# or
+MAKEFUN_OUTPUT_DIR=/output python3 main.py
+# or
+python3 main.py --output /output/entry.txt
 ```
+
+`main.py` is stdlib-only. It validates the entry (non-empty, one line,
+≤160 chars), writes it exactly (no trailing newline), then reads it back
+and verifies byte-for-byte equality.
+
+Output resolution: `--output` (file or directory), else
+`MAKEFUN_OUTPUT_DIR/entry.txt`, else `/output/entry.txt`.
+`--input` is accepted and ignored for harness compatibility.
 
 ## License
 
